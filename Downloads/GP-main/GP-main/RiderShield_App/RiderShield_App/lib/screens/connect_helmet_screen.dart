@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show AssetBundle;
@@ -578,6 +579,8 @@ class _HelmetHero extends StatelessWidget {
 
   Future<String> _resolveHelmet(AssetBundle bundle, bool isLight) async {
     if (!isLight) return _darkHelmet;
+    // Web shows its own light model; skip probing (it downloads the files).
+    if (kIsWeb) return _lightHelmets[1];
 
     for (final path in _lightHelmets) {
       try {

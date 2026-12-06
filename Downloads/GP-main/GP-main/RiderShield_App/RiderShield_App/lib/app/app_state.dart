@@ -560,15 +560,12 @@ class RiderState extends ChangeNotifier {
       _blank();
 
       // Restore saved data for new account.
-      final hadSavedData = _prefs.getString(_accKey(newEmail)) != null;
       _loadSnapshot(newEmail);
-
-      // A brand-new account starts with the demo Safety Report and
-      // contacts, so the demo screens are never empty.
-      if (!hadSavedData) {
-        _seedDemoData();
-      }
     }
+
+    // Demo build: every account (new or existing) shows the demo
+    // Safety Report and contacts whenever those lists are empty.
+    _seedDemoData();
 
     if (newEmail.isNotEmpty) {
       email = newEmail;
