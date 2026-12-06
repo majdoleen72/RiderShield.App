@@ -3,7 +3,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:glbview/glbview.dart';
+import '../widgets/helmet/helmet_model.dart';
 
 import '../app/app_scope.dart';
 import '../app/app_state.dart';
@@ -942,25 +942,20 @@ class _HomeHelmet3D extends StatelessWidget {
           child: SizedBox(
             width: modelWidth,
             height: height,
-            child: GlbView.asset(
-              helmetAsset,
+            child: HelmetModel(
+      asset: helmetAsset,
 
               key: ValueKey<String>(helmetAsset),
 
               width: modelWidth,
               height: height,
-
-              autoRotate: true,
               autoRotateDegreesPerSecond: 18,
-              gestures: GlbGesture.orbit,
 
               initialYaw: 32,
               initialPitch: 10,
 
               // Light helmet has more room to rotate.
               initialDistance: isLight ? 2.6 : 2.2,
-
-              glossy: true,
 
               placeholder: Center(
                 child: CircularProgressIndicator(

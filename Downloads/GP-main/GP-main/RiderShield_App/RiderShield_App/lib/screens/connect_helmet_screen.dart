@@ -1,7 +1,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show AssetBundle;
-import 'package:glbview/glbview.dart';
+import '../widgets/helmet/helmet_model.dart';
 
 import '../app/app_scope.dart';
 import '../widgets/screen_parts.dart';
@@ -597,18 +597,15 @@ class _HelmetHero extends StatelessWidget {
   }
 
   Widget _model(BuildContext context, String assetPath, {bool fallback = true}) {
-    return GlbView.asset(
-      assetPath,
+    return HelmetModel(
+      asset: assetPath,
       key: ValueKey<String>('connect_helmet:$assetPath'),
       width: modelSize,
       height: height,
-      autoRotate: true,
       autoRotateDegreesPerSecond: 18,
-      gestures: GlbGesture.orbit,
       initialYaw: 35,
       initialPitch: 10,
       initialDistance: 2.9,
-      glossy: true,
       placeholder: Center(
         child: CircularProgressIndicator(
           color: _ConnectTheme.blue(context),
