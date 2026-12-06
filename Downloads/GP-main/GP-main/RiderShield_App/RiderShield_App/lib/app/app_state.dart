@@ -560,7 +560,14 @@ class RiderState extends ChangeNotifier {
       _blank();
 
       // Restore saved data for new account.
+      final hadSavedData = _prefs.getString(_accKey(newEmail)) != null;
       _loadSnapshot(newEmail);
+
+      // A brand-new account starts with the demo Safety Report and
+      // contacts, so the demo screens are never empty.
+      if (!hadSavedData) {
+        _seedDemoData();
+      }
     }
 
     if (newEmail.isNotEmpty) {
@@ -983,6 +990,34 @@ class RiderState extends ChangeNotifier {
     demoRisk = 'Not monitoring';
 
     _setDelay(10);
+  }
+
+  void _seedDemoData() {
+    if (incidents.isEmpty && warnings.isEmpty) {
+      _seedSamples();
+    }
+    if (contacts.isEmpty) {
+      contacts.addAll(const [
+        EmergencyContact(
+          id: 'sample_1',
+          name: 'Sara Alharbi',
+          relationship: 'Sister',
+          phone: '+966500000001',
+        ),
+        EmergencyContact(
+          id: 'sample_2',
+          name: 'Khalid Alharbi',
+          relationship: 'Father',
+          phone: '+966500000002',
+        ),
+        EmergencyContact(
+          id: 'sample_3',
+          name: 'Noura Alqahtani',
+          relationship: 'Friend',
+          phone: '+966500000003',
+        ),
+      ]);
+    }
   }
 
   void _loadSnapshot(String e) {
